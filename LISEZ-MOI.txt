@@ -1,0 +1,40 @@
+IRON PAOLO - projet Capacitor (Android)
+=======================================
+
+Contenu
+-------
+www/                    l'application (index.html), tout est dedans
+assets/                 icone et ecran de demarrage (icon-only, icon-foreground,
+                        icon-background, splash, splash-dark)
+package.json            dependances Capacitor
+capacitor.config.json   nom de l'app (Iron Paolo) et identifiant (com.paolo.ironpaolo)
+.github/workflows/      (optionnel) fabrique l'APK automatiquement sur GitHub
+
+Obtenir l'APK avec GitHub Actions
+---------------------------------
+1. Envoie tout le contenu de ce dossier a la racine d'un depot GitHub
+   (y compris le dossier cache .github).
+2. Onglet "Actions" -> "Build APK" -> "Run workflow" (ou il se lance tout seul au push).
+3. Quand c'est vert, ouvre l'execution -> "Artifacts" -> telecharge "iron-paolo-apk".
+4. Decompresse, envoie app-debug.apk sur ton telephone et installe-le
+   (autorise "Installer des applications inconnues" si Android le demande).
+
+En local (si tu as Node 18+, Java 17 et Android SDK)
+----------------------------------------------------
+npm install
+npx cap add android
+npx capacitor-assets generate --android
+npx cap sync android
+cd android && ./gradlew assembleDebug
+-> android/app/build/outputs/apk/debug/app-debug.apk
+
+Mettre a jour l'app
+-------------------
+Modifie www/index.html, renvoie sur GitHub, relance le build.
+
+Notes
+-----
+- Tes donnees (historique, programme, notes) sont gardees dans l'app sur le telephone.
+  Utilise Exporter (onglet Historique) avant de desinstaller : un menu de partage
+  s'ouvre pour enregistrer le fichier .json.
+- L'APK "debug" s'installe directement mais n'est pas destine au Play Store.

@@ -1,0 +1,8 @@
+{
+  "appId": "com.paolo.ironpaolo",
+  "appName": "Iron Paolo",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0e0f17"
+  }
+}
