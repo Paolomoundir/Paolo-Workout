@@ -1,8 +1,16 @@
 {
-  "appId": "com.paolo.ironpaolo",
-  "appName": "Iron Paolo",
+  "appId": "com.paolo.ironworkout",
+  "appName": "Paolo Iron Workout",
   "webDir": "www",
+  "bundledWebRuntime": false,
   "android": {
-    "backgroundColor": "#0e0f17"
+    "backgroundColor": "#08080a",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon_config_sample",
+      "iconColor": "#ea580c"
+    }
   }
 }
